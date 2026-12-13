@@ -152,7 +152,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.035em; }
 .category-heading p { color: var(--muted); margin: 6px 0 0; }
 .projects-grid { display: grid; gap: 22px; }
 .projects-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.seo-projects-grid .project-card:last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - 22px) / 2); }
 .projects-grid.one { grid-template-columns: minmax(0, 760px); }
 .project-card { overflow: hidden; transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease; }
 .project-image { aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy-850); }
@@ -319,7 +318,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.035em; }
   .hero { min-height: auto; padding-top: 124px; }
   .hero-actions .btn { width: 100%; }
   .about-points, .skill-groups, .projects-grid.two, .case-grid { grid-template-columns: 1fr; }
-  .seo-projects-grid .project-card:last-child { width: auto; justify-self: stretch; }
   .service-card, .why-card, .step-card { flex-basis: 100%; max-width: none; min-width: 0; }
   .seo-project-card { grid-template-columns: 1fr; }
   .service-category { padding: 24px; }
