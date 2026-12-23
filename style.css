@@ -43,7 +43,7 @@ button, input, select, textarea { font: inherit; }
 
 .site-header { position: fixed; inset: 0 0 auto; z-index: 80; background: linear-gradient(180deg, rgba(6,20,47,0.94), rgba(3,11,31,0.9)); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 18px 50px rgba(0,0,0,0.24); }
 .site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), transparent); opacity: 0.85; pointer-events: none; }
-.nav { position: relative; min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nav { width: min(1420px, calc(100% - 48px)); position: relative; min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: 0.2px; white-space: nowrap; }
 .logo-mark { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(135deg, var(--blue), var(--cyan)); color: white; font-size: 0.92rem; border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 12px 30px rgba(47,124,255,0.35); }
 .logo-text { display: grid; line-height: 1.08; }
