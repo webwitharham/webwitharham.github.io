@@ -94,8 +94,8 @@ button, input, select, textarea { font: inherit; }
 
 .section { padding: 110px 0; }
 .section-alt { background: rgba(255,255,255,0.025); border-block: 1px solid rgba(255,255,255,0.06); }
-.hero { min-height: auto; display: flex; align-items: center; padding-top: 150px; padding-bottom: 70px; }
-.hero-centered { max-width: 880px; margin: 0 auto; text-align: center; }
+.hero { min-height: auto; display: flex; align-items: center; padding-top: 170px; padding-bottom: 60px; }
+.hero-centered { max-width: 1120px; margin: 0 auto; text-align: center; }
 .hero-centered .hero-copy { display: flex; flex-direction: column; align-items: center; }
 .hero-centered .eyebrow { justify-content: center; }
 .hero-centered .hero-text { margin-left: auto; margin-right: auto; }
@@ -104,11 +104,11 @@ button, input, select, textarea { font: inherit; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue-light); font-weight: 850; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; margin: 0 0 16px; }
 .eyebrow::before { content: ""; width: 34px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 99px; }
 h1, h2, h3, h4 { line-height: 1.14; margin: 0; }
-h1 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); letter-spacing: -0.05em; white-space: nowrap; }
+h1 { font-size: clamp(2.6rem, 6vw, 5.6rem); letter-spacing: -0.05em; white-space: nowrap; }
 h1 span { background: linear-gradient(90deg, var(--blue-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.035em; }
-.hero-role { margin: 16px 0 0; color: #dceaff; font-size: clamp(1.35rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.25; }
-.hero-text { font-size: 1.18rem; color: var(--muted); margin: 20px 0 8px; max-width: 650px; }
+.hero-role { margin: 22px 0 0; color: #dceaff; font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 800; line-height: 1.25; }
+.hero-text { font-size: 1.3rem; color: var(--muted); margin: 20px 0 8px; max-width: 650px; }
 .tagline { color: white; font-weight: 750; font-size: 1.05rem; margin: 0 0 30px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 800; border: 1px solid transparent; transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease; cursor: pointer; text-align: center; }
@@ -383,3 +383,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.035em; }
 .faq-item[open ] summary::after { content: "\2212"; }
 .faq-item p { color: #cbd5e1; margin: 14px 0 0; line-height: 1.7; }
 @media (max-width: 560px) { h1 { font-size: clamp(1.55rem, 7.2vw, 2.2rem); } }
+
+/* Center a lone last project card */
+@media (min-width: 821px) {
+  .projects-grid.two > .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 11px); }
+}
