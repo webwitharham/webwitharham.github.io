@@ -34,6 +34,18 @@ if (navToggle && navLinks) {
   });
 }
 
+// Close mobile menu when tapping/clicking outside it (on the page body)
+if (navToggle && navLinks) {
+  const closeOnOutsideTap = (event) => {
+    if (!navLinks.classList.contains("open")) return;
+    if (navLinks.contains(event.target) || navToggle.contains(event.target)) return;
+    closeServices();
+    closeMobileMenu();
+  };
+  document.addEventListener("pointerdown", closeOnOutsideTap);
+  document.addEventListener("click", closeOnOutsideTap);
+}
+
 // Services dropdown: click support, outside click and Escape close it.
 if (servicesNavItem && servicesToggle && servicesDropdown) {
   servicesToggle.addEventListener("click", (event) => {
