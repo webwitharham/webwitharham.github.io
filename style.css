@@ -392,3 +392,13 @@ h2{font-size:clamp(2.1rem,4.2vw,3.4rem)}
 .btn-whatsapp:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--cream)!important}
 @media(max-width:640px){.notebook-rings{padding:0 18px}.notebook-rings span{width:12px;height:30px;border-width:2px}.notebook-page{min-height:92px;padding:24px 22px 20px}.notebook-count{display:none}.hero-i-am{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.notebook-page.flipping{animation:none}}
+
+/* Mobile hero center fix */
+@media(max-width:768px){
+  .hero-copy{margin-left:0;align-items:center;text-align:center}
+  .hero-copy h1,.hero-i-am{text-align:center}
+  .notebook{margin-left:auto;margin-right:auto}
+  .hero-actions{width:100%;justify-content:center}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .hero-meta{justify-content:center}
+}
