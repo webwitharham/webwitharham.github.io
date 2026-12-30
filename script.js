@@ -236,3 +236,47 @@ const yearElement = document.getElementById("year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
+
+// Project door reveal: tap / Enter / Space toggles on touch and keyboard.
+document.querySelectorAll(".project-image").forEach((door) => {
+  const toggle = () => {
+    const card = door.closest(".project-card");
+    if (!card) return;
+    const open = card.classList.toggle("door-open");
+    door.setAttribute("aria-pressed", String(open));
+  };
+  door.addEventListener("click", (event) => {
+    if (event.target.closest("iframe")) return;
+    toggle();
+  });
+  door.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggle();
+    }
+  });
+});
+
+
+// Hero notebook: auto-flip rotating services
+(() => {
+  const page = document.getElementById("notebookPage");
+  const role = document.getElementById("notebookRole");
+  const count = document.getElementById("notebookCount");
+  if (!page || !role || !count) return;
+  const roles = ["WordPress Developer", "GoHighLevel Expert", "SEO Specialist", "AI Automation Expert"];
+  let i = 0;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setInterval(() => {
+    const next = () => {
+      i = (i + 1) % roles.length;
+      role.textContent = roles[i];
+      count.textContent = String(i + 1).padStart(2, "0") + " / 04";
+    };
+    if (reduced) { next(); return; }
+    page.classList.remove("flipping");
+    void page.offsetWidth;
+    page.classList.add("flipping");
+    setTimeout(next, 300);
+  }, 2600);
+})();
