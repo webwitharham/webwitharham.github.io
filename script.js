@@ -270,7 +270,7 @@ document.querySelectorAll(".project-image").forEach((door) => {
 });
 
 
-// Hero notebook: auto-flip rotating services
+// Hero notebook: simple spiral card, service page flips up
 (() => {
   const page = document.getElementById("notebookPage");
   const role = document.getElementById("notebookRole");
@@ -280,15 +280,36 @@ document.querySelectorAll(".project-image").forEach((door) => {
   let i = 0;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   setInterval(() => {
-    const next = () => {
-      i = (i + 1) % roles.length;
-      role.textContent = roles[i];
-      count.textContent = String(i + 1).padStart(2, "0") + " / 04";
-    };
-    if (reduced) { next(); return; }
-    page.classList.remove("flipping");
-    void page.offsetWidth;
+    i = (i + 1) % roles.length;
+    const swap = () => { role.textContent = roles[i]; count.textContent = String(i + 1).padStart(2, "0") + " / 04"; };
+    if (reduced) { swap(); return; }
     page.classList.add("flipping");
-    setTimeout(next, 300);
-  }, 2600);
+    setTimeout(() => { swap(); page.classList.remove("flipping"); }, 460);
+  }, 3200);
+})();
+
+// Doors wall + inside pages
+(function(){
+  var grid=document.querySelector('.doors-grid'); if(!grid) return;
+  var currentDoor=null, currentPage=null;
+  document.querySelectorAll('.big-door').forEach(function(door){
+    var wrap=door.closest('.big-door-wrap');
+    function preview(){ grid.classList.add('hovering'); document.querySelectorAll('.big-door-wrap.active').forEach(function(w){w.classList.remove('active')}); wrap.classList.add('active');
+ }
+    function clear(){ grid.classList.remove('hovering'); wrap.classList.remove('active'); }
+    door.addEventListener('mouseenter',preview); door.addEventListener('focus',preview);
+    door.addEventListener('mouseleave',clear); door.addEventListener('blur',clear);
+    door.addEventListener('click',function(){
+      currentDoor=door; door.classList.add('open'); door.setAttribute('aria-expanded','true');
+      var page=document.getElementById('inside-'+door.dataset.door); currentPage=page;
+      setTimeout(function(){ page.hidden=false; requestAnimationFrame(function(){page.classList.add('show')});
+        document.body.classList.add('inside-open'); page.scrollTop=0; },850);
+    });
+  });
+  function back(){ if(!currentPage) return; currentPage.classList.remove('show');
+    setTimeout(function(){ currentPage.hidden=true; document.body.classList.remove('inside-open');
+      if(currentDoor){ currentDoor.classList.remove('open'); currentDoor.setAttribute('aria-expanded','false');
+        currentDoor.scrollIntoView({behavior:'smooth',block:'center'}); } },350); }
+  document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',back); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') back(); });
 })();
