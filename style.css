@@ -544,6 +544,9 @@ body.inside-open{overflow:hidden}
   .inside-card .project-body .btn{order:6;align-self:flex-start;margin-top:6px}
 }
 @media(max-width:640px){
-  .notebook-page{height:132px;min-height:132px;padding:30px 20px 24px}
+  .notebook{width:min(520px,92%);margin-bottom:32px}
+  .notebook-rings{padding:0 16px;margin-bottom:-12px}
+  .notebook-rings span{width:11px;height:24px}
+  .notebook-page{height:100px;min-height:100px;padding:22px 20px 18px;border-radius:16px}
   .notebook-role{font-size:clamp(1.35rem,7vw,1.9rem)}
 }
