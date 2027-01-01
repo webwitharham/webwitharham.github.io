@@ -1,5 +1,5 @@
 // Muhammad Arham Portfolio - beginner-friendly JavaScript
-const CONTACT_EMAIL = "arhamlodhi3435@gmail.com";
+const CONTACT_EMAIL = "webwitharham@gmail.com";
 
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
